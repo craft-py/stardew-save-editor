@@ -16,7 +16,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y zip unzip autoconf automake libtool libtool-bin pkg-config cmake zlib1g-dev libncurses5-dev libtinfo5 libffi-dev libssl-dev gettext autopoint libltdl-dev
           pip install buildozer "cython<3.1" setuptools
-      - run: buildozer -v android debug
+      - run: |
+          F=$(python -c "import buildozer.targets.android as a; print(a.__file__)")
+          sed -i "s/build_tools_versions.append(parse(version))/if 'rc' not in version: build_tools_versions.append(parse(version))/" "$F"
+          grep -n "'rc' not in version" "$F"
+          buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
           name: apk
