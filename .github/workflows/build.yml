@@ -19,8 +19,7 @@ jobs:
       - run: |
           F=$(python -c "import buildozer.targets.android as a; print(a.__file__)")
           sed -i "s/build_tools_versions.append(parse(version))/if 'rc' not in version: build_tools_versions.append(parse(version))/" "$F"
-          grep -n "'rc' not in version" "$F"
-          buildozer -v android debug
+          buildozer -v android debug > build.log 2>&1 || { grep -nE "error:|Error:|ERROR|FAILED|Exception" build.log | cut -c1-300 | tail -n 30; echo "----- LAST LINES -----"; tail -n 30 build.log | cut -c1-300; exit 1; }
       - uses: actions/upload-artifact@v4
         with:
           name: apk
