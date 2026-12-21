@@ -2,12 +2,22 @@ name: Build APK
 on: [push, workflow_dispatch]
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - uses: ArtemSBulgakov/buildozer-action@v1
-        id: build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y zip unzip autoconf automake libtool libtool-bin pkg-config cmake zlib1g-dev libncurses5-dev libtinfo5 libffi-dev libssl-dev gettext autopoint libltdl-dev
+          pip install buildozer "cython<3.1" setuptools
+      - run: buildozer -v android debug
       - uses: actions/upload-artifact@v4
         with:
           name: apk
-          path: ${{ steps.build.outputs.filename }}
+          path: bin/*.apk
