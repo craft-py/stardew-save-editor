@@ -15,7 +15,7 @@ jobs:
       - run: |
           sudo apt-get update
           sudo apt-get install -y zip unzip autoconf automake libtool libtool-bin pkg-config cmake zlib1g-dev libncurses5-dev libtinfo5 libffi-dev libssl-dev gettext autopoint libltdl-dev
-          pip install buildozer "cython<3.1" setuptools
+          pip install buildozer "cython==0.29.36" setuptools
       - run: |
           F=$(python -c "import buildozer.targets.android as a; print(a.__file__)")
           sed -i "s/build_tools_versions.append(parse(version))/if 'rc' not in version: build_tools_versions.append(parse(version))/" "$F"
