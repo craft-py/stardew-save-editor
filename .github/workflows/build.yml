@@ -1,0 +1,13 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ArtemSBulgakov/buildozer-action@v1
+        id: build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: ${{ steps.build.outputs.filename }}
